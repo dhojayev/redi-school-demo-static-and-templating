@@ -1,34 +1,29 @@
-# FastAPI Static Templating
+# Redi School Demo: Static and Templating
 
 A FastAPI application demonstrating static file serving with Jinja2 templating.
 
 ## Architecture
 
-The application is organized into separate modules for better maintainability:
+The application is built as a single FastAPI app with integrated static file serving and templating.
 
-- **`static.py`**: Main application entry point that combines all modules
-- **`static_files.py`**: Handles static file serving (CSS, images, JS)
-- **`template_routes.py`**: Manages Jinja2 template rendering routes
-- **`api_routes.py`**: Contains REST API endpoints
-
-Each module has a `setup_*` function that configures its respective functionality on the FastAPI app instance.
+- **`main.py`**: Main application entry point containing all routes and configurations
+- **`templates/`**: Jinja2 templates for dynamic content
+- **`static/`**: Static files (CSS, images, etc.)
+- **`requirements.txt`**: Python dependencies
 
 ## Project Structure
 
 ```
-static-templating/
-├── static.py              # Main FastAPI application (entry point)
-├── static_files.py        # Static file serving configuration
-├── template_routes.py     # Jinja2 template rendering routes
-├── api_routes.py          # REST API endpoints
-├── templates/             # Jinja2 templates
-│   ├── base.html         # Base template with layout
-│   ├── index.html        # Home page template
-│   └── about.html        # About page template
-├── static/               # Static files (CSS, images, etc.)
-│   └── style.css         # Stylesheet
-├── requirements.txt      # Python dependencies
-└── README.md            # This file
+redi-school-demo-static-and-templating/
+├── main.py               # Main FastAPI application (entry point)
+├── templates/            # Jinja2 templates
+│   ├── base.html        # Base template with layout
+│   ├── index.html       # Home page template
+│   └── about.html       # About page template
+├── static/              # Static files (CSS, images, etc.)
+│   └── style.css        # Stylesheet
+├── requirements.txt     # Python dependencies
+└── README.md           # This file
 ```
 
 ## Setup
@@ -40,7 +35,7 @@ static-templating/
 
 2. Run the application:
    ```bash
-   uvicorn static:app --reload
+   uvicorn main:app --reload
    ```
 
 3. Open your browser and visit:
@@ -59,7 +54,6 @@ static-templating/
 
 3. Open your browser and visit:
    - `http://127.0.0.1:8000/` for the index.html file (served directly)
-   - `http://127.0.0.1:8000/static/index.html` for the static HTML file via static mount
    - `http://127.0.0.1:8000/api/` for the API endpoint
 
 ## Adding More Static Files
